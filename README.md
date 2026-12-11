@@ -44,7 +44,7 @@ npm run test:coverage
 
 O CodeGuard indica padrões para revisão humana. Resultados podem conter falsos positivos e falsos negativos. O servidor usa loopback por padrão, limita o corpo HTTP a 512 KiB e processa o código como texto, em memória. A evidência no relatório descreve o padrão da regra. Os nomes de arquivo fazem parte dos metadados exportados. O navegador conserva o código enquanto a sessão está aberta.
 
-Consulte [DOCUMENTACAO.md](DOCUMENTACAO.md) para requisitos, arquitetura, metodologia, regras, roteiro de demonstração e divisão sugerida da apresentação.
+Consulte [DOCUMENTACAO.md](DOCUMENTACAO.md) para requisitos, arquitetura, metodologia, regras e roteiro de demonstração.
 
 ## Documentos do projeto
 

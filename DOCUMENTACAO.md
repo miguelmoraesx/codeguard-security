@@ -25,14 +25,14 @@ O protótipo cobre diretamente Projeto e Desenvolvimento de Código Seguro e Seg
 | Senha em texto puro | CG002 |
 | Rota sem proteção | CG011 |
 | Entrada/saída insegura e XSS | CG003 e CG010 |
-| Autenticação/autorização | CG011 |
-| Validação insuficiente/injeção | CG004 e CG005 |
+| Autenticação/autorização | CG011: sinaliza rotas sensíveis sem middleware de acesso reconhecido |
+| Validação insuficiente/injeção | CG004, CG005 e CG012: execução dinâmica, SQL concatenado e corpo da requisição em operações de escrita |
 
 ## 4. Arquitetura
 
 ```text
 Navegador (HTML/CSS/JS)
-       │ POST /api/analyze (JSON, máx. 512 KB)
+       │ POST /api/analyze (JSON, máx. 512 KiB)
        ▼
 Servidor HTTP Node.js ── valida, limita taxa e controla fila
        │
@@ -79,12 +79,12 @@ O dashboard apresenta contagens do motor por categoria e severidade. A API conse
 ## 7. Controles do próprio CodeGuard
 
 - validação de tipo, tamanho, nome e conteúdo da requisição;
-- limite de 512 KB no corpo HTTP e 500 mil caracteres no código;
+- limite padrão de 512 KiB no corpo HTTP e 500 mil unidades UTF-16 no código;
 - Content Security Policy restritiva, bloqueio de framing, MIME sniffing e permissões sensíveis;
 - evidências ilustrativas sem reproduzir o texto analisado;
 - renderização de valores por nós de texto;
-- sem bibliotecas de terceiros e, portanto, sem cadeia externa de dependências no protótipo;
-- sem armazenamento, login ou exposição em rede: reduz dados e superfície de ataque.
+- sem bibliotecas de terceiros no runtime; a execução depende do Node.js e a CI usa GitHub Actions;
+- sem armazenamento de código no servidor ou login, com acesso restrito ao loopback;
 - rate limiting, fila limitada, timeout, request ID e observabilidade local;
 - allowlist de assets e timeouts de conexão para reduzir abuso de recursos.
 
@@ -106,6 +106,15 @@ Execute `npm test` para os testes unitários e de integração e `npm run test:c
 
 O motor faz correspondência de padrões por linha, sem AST nem fluxo de dados. Assim, pode perder vulnerabilidades distribuídas em várias funções ou sinalizar usos seguros. Evoluções naturais: parsers por linguagem, configuração de regras, formato SARIF, supressões justificadas, análise de repositório e integração CI — mantendo revisão humana.
 
-## 10. Uso ético
+## 10. Roteiro de demonstração
+
+1. Execute `npm start` e abra `http://127.0.0.1:3000`.
+2. Abra o espaço de análise e carregue `examples/vulneravel.js`.
+3. Execute a análise e mostre os achados, as linhas e as recomendações de correção.
+4. Carregue `examples/corrigido.js` em uma nova análise e compare os resultados. Os exemplos são trechos para revisão, não aplicações executáveis isoladamente.
+5. Demonstre os filtros e a exportação JSON do relatório.
+6. Explique que as regras são heurísticas: ausência de achados não comprova segurança e o reconhecimento de um nome de middleware não valida sua implementação.
+
+## 11. Uso ético
 
 Este projeto analisa somente código fornecido voluntariamente pelo usuário em ambiente local. Não realiza varredura, exploração, crawling ou envio de tráfego a alvos. O arquivo vulnerável incluído é sintético e serve apenas para demonstração acadêmica.

@@ -20,4 +20,4 @@ Teste somente ambientes que você controla ou para os quais possui autorização
 
 ## Implantação
 
-Para qualquer uso além de `127.0.0.1`, utilize TLS, autenticação, rate limiting compartilhado, métricas protegidas e isolamento em container/processo com limites de recursos.
+O perfil suportado é local e a configuração rejeita bind público. Disponibilizar o serviço em rede exige adaptação e nova validação, incluindo TLS, autenticação, rate limiting compartilhado, métricas protegidas e isolamento com limites de recursos.

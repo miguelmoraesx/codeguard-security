@@ -1,4 +1,4 @@
-# Threat model — CodeGuard 2.0
+# Modelo de ameaças — CodeGuard 3.0
 
 ## Ativos e fronteiras de confiança
 
@@ -21,14 +21,14 @@ Ativos protegidos: disponibilidade do serviço, código submetido, integridade d
 
 | ID | Categoria | Cenário | Controle implementado | Risco residual |
 |---|---|---|---|---|
-| TM-01 | DoS | Payload ou rajada bloqueia o event loop | 512 KB, rate limit, fila limitada, workers, timeout | Médio em uma única instância |
-| TM-02 | Information disclosure | Segredo aparece no relatório/log | Redação antes da resposta; logs não recebem body | Baixo; novas regras devem preservar redação |
+| TM-01 | DoS | Payload ou rajada bloqueia o event loop | Limite padrão de 512 KiB, rate limit, fila limitada, workers, timeout | Médio em uma única instância |
+| TM-02 | Information disclosure | Segredo aparece no relatório/log | Evidências ilustrativas sem reproduzir código; logs não recebem body | Nomes de arquivo permanecem nos metadados exportados |
 | TM-03 | Tampering | JSON/tipo/nome malformado altera fluxo | Schema manual estrito e allowlists | Baixo |
-| TM-04 | Elevation | Path traversal lê arquivo do host | Allowlist fechada de quatro assets | Baixo |
+| TM-04 | Elevation | Path traversal lê arquivo do host | Lista fechada de rotas para os recursos estáticos da interface | Baixo |
 | TM-05 | Spoofing | Host/X-Forwarded-For influencia roteamento | Base fixa; proxy headers ignorados | Baixo |
-| TM-06 | XSS | Evidência vira HTML executável | `escapeHtml`, CSP sem inline scripts | Baixo |
+| TM-06 | XSS | Evidência vira HTML executável | Renderização por nós de texto e `textContent`; CSP sem inline scripts | Baixo |
 | TM-07 | Repudiation | Erro não pode ser correlacionado | `X-Request-Id` e logs JSON | Baixo |
-| TM-08 | Information disclosure | Métricas revelam operação | Bind local por padrão | Médio se publicado sem gateway |
+| TM-08 | Information disclosure | Métricas revelam operação | Bind restrito ao loopback e validação de host/origem | Outros processos locais continuam dentro da fronteira de confiança |
 
 ## Attack tree de indisponibilidade
 
@@ -43,4 +43,4 @@ Indisponibilizar análise
 
 ## Premissas de implantação
 
-O padrão `127.0.0.1` é adequado para demonstração. Uma publicação real deve usar proxy TLS, autenticação, rate limit compartilhado (por exemplo Redis), métricas protegidas e múltiplas réplicas stateless.
+O perfil suportado é local, com `127.0.0.1` por padrão. A configuração rejeita bind público. Disponibilizar a aplicação a outros usuários exigiria mudanças e nova validação, incluindo TLS, autenticação, limites de uso e proteção das métricas. Os riscos residuais acima são estimativas qualitativas para esse perfil, não certificação de segurança.
