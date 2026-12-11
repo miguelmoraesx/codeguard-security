@@ -1,0 +1,17 @@
+{
+  "name": "codeguard-academico",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Protótipo acadêmico de revisão de código orientada à segurança",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/*.js' --test test/*.test.js",
+    "check": "node scripts/check.mjs",
+    "build": "npm run check"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

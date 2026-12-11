@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="CodeGuard é o workspace local de revisão de segurança para JavaScript, Python e PHP. Encontre padrões, navegue até as linhas e consulte como corrigir.">
+  <title>CodeGuard · Revisão de código</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <script src="/app.js" type="module"></script>
+  <script src="/landing.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Ir para o conteúdo</a>
+  <header class="topbar" id="inicio">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="CodeGuard, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 20 6v5.5c0 4.7-3.2 7.9-8 10-4.8-2.1-8-5.3-8-10V6l8-3.5Z"/>
+            <path d="m9 10-2 2 2 2m6-4 2 2-2 2m-2-6-2 8"/>
+          </svg>
+        </span>
+        <span>CodeGuard</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#produto">Produto</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#privacidade">Privacidade</a>
+      </nav>
+      <nav class="app-nav" aria-label="Navegação do workspace" hidden>
+        <a href="#analisar">Editor</a>
+        <a href="#resultados">Resultados</a>
+      </nav>
+      <a class="nav-cta" href="#analisar">Abrir workspace <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="principal" tabindex="-1">
+    <noscript><p class="notice" data-tone="error">Ative o JavaScript para carregar arquivos e executar análises.</p></noscript>
+    <section class="product-stage" id="produto" aria-labelledby="productTitle">
+      <div class="stage-inner">
+        <div class="hero-copy">
+          <p class="stage-kicker"><span aria-hidden="true"></span> REVISÃO ESTÁTICA · CODEGUARD 3.0</p>
+          <h1 id="productTitle">Seu código.<br><em>Mais seguro<br>por design.</em></h1>
+          <p class="hero-description">Encontre padrões inseguros, chegue à linha certa e saiba o que corrigir. Tudo em um workspace que roda na sua máquina.</p>
+          <div class="hero-actions">
+            <a class="hero-primary" href="#analisar">Iniciar análise <span aria-hidden="true">↗</span></a>
+            <a class="hero-secondary" href="#demonstracao"><span aria-hidden="true">▷</span> Ver demonstração</a>
+          </div>
+        </div>
+        <figure class="shield-stage" aria-label="Escudo de vidro suspenso sobre um circuito, ilustrando revisão estática de código">
+          <div class="shield-field" aria-hidden="true">
+            <div class="orbit orbit-outer"></div>
+            <div class="orbit orbit-inner"></div>
+            <div class="shield-glow"></div>
+            <div class="reticle"></div>
+            <div class="scan-orbit"></div>
+          </div>
+          <img class="guard-core" src="/guard-core.webp" alt="" width="880" height="880" fetchpriority="high">
+          <div class="stage-chip stage-chip-top" aria-hidden="true"><span>&lt;/&gt;</span> CÓDIGO-FONTE</div>
+          <div class="stage-chip stage-chip-bottom" aria-hidden="true"><span>◎</span> REGRAS LOCAIS</div>
+        </figure>
+      </div>
+      <div class="hero-rail" aria-label="Linguagens e funcionamento">
+        <span class="rail-label">LINGUAGENS</span>
+        <span><b>JS</b> JavaScript</span>
+        <span><b>PY</b> Python</span>
+        <span><b>PHP</b> PHP</span>
+        <span class="rail-local"><i aria-hidden="true"></i> Processamento local</span>
+      </div>
+    </section>
+
+    <section class="product-demo" id="demonstracao" aria-labelledby="demoTitle">
+      <div class="demo-intro">
+        <div>
+          <p class="stage-kicker">DEMONSTRAÇÃO INTERATIVA</p>
+          <h2 id="demoTitle">Da linha à correção.</h2>
+        </div>
+        <p>Experimente com uma amostra sintética. O resultado vem do mesmo motor usado no workspace.</p>
+      </div>
+      <ol class="demo-pipeline" aria-label="Caminho do código até a correção">
+        <li data-pipeline="source"><span aria-hidden="true">&lt;/&gt;</span> Código-fonte</li>
+        <li data-pipeline="scan"><span aria-hidden="true">◇</span> Regras</li>
+        <li data-pipeline="scan"><span aria-hidden="true">⌕</span> Padrões</li>
+        <li data-pipeline="fix"><span aria-hidden="true">≡</span> Achados</li>
+        <li data-pipeline="fix"><span aria-hidden="true">↗</span> Correções</li>
+      </ol>
+      <div class="demo-layout">
+        <div class="demo-steps" role="group" aria-label="Etapas da demonstração">
+          <button type="button" data-demo-step="source" aria-pressed="true"><small aria-hidden="true">01</small><span><b>Insira o código</b><small>Veja o trecho antes da análise.</small></span></button>
+          <button type="button" data-demo-step="scan" aria-pressed="false"><small aria-hidden="true">02</small><span><b>Identifique os padrões</b><small>Execute as regras locais.</small></span></button>
+          <button type="button" data-demo-step="fix" aria-pressed="false"><small aria-hidden="true">03</small><span><b>Consulte a correção</b><small>Leia a recomendação do motor.</small></span></button>
+        </div>
+        <div class="demo-window">
+          <div class="demo-toolbar"><span class="demo-led" aria-hidden="true"></span><span>amostra.js</span><span class="demo-tag">DADO SINTÉTICO</span></div>
+          <div id="demoScreen" class="demo-screen">
+            <div data-demo-panel="source">
+              <pre class="demo-code"><code><span class="demo-line"><i aria-hidden="true">01</i><b>const</b> api_key = <em>"EXEMPLO_SINTETICO"</em>;</span>
+<span class="demo-line"><i aria-hidden="true">02</i>painel.innerHTML = req.query.nome;</span></code></pre>
+              <p>Trecho de demonstração para revisão de segredos e renderização.</p>
+            </div>
+            <div data-demo-panel="scan" hidden><p id="demoScanCopy">Execute a amostra para receber os achados do motor local.</p></div>
+            <div data-demo-panel="fix" hidden><div id="demoFindings"><p>As recomendações aparecem após a análise da amostra.</p></div></div>
+          </div>
+          <div class="demo-actions">
+            <button class="button primary" id="tryDemo" type="button">Analisar amostra <span aria-hidden="true">↗</span></button>
+            <p id="demoStatus" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-principles" id="privacidade" aria-labelledby="privacyTitle">
+      <div>
+        <p class="stage-kicker">SEGURANÇA E PRIVACIDADE</p>
+        <h2 id="privacyTitle">Seu código fica local.</h2>
+        <div class="privacy-diagram" role="img" aria-label="Código do navegador segue para o worker local, que devolve evidência sem o texto original">
+          <svg viewBox="0 0 470 210" aria-hidden="true">
+            <path class="circuit-detail" d="M10 35h450M10 75h450M10 135h450M10 175h450M75 8v194m80-194v194m80-194v194m80-194v194m80-194v194"/>
+            <path class="circuit-flow" d="M70 104h67l28-24h70l28 24h70l28 22h34"/>
+            <path class="circuit-flow reverse" d="M70 104h67l28 24h70l28-24h70l28 22h34"/>
+            <rect class="circuit-node" x="43" y="77" width="54" height="54" rx="10"/>
+            <path class="circuit-mark" d="m66 97-8 7 8 7m9-14 8 7-8 7m-3-17-5 20"/>
+            <path class="circuit-hull" d="m235 25 68 39v80l-68 39-68-39V64z"/>
+            <path class="circuit-node" d="m235 53 44 26v51l-44 26-44-26V79z"/>
+            <path class="circuit-mark" d="M222 111v-12a13 13 0 0 1 26 0v12m-29 0h32v20h-32zm16 7v5"/>
+            <rect class="circuit-node" x="368" y="99" width="54" height="54" rx="10"/>
+            <path class="circuit-mark" d="M385 116h20m-20 9h20m-20 9h12"/>
+          </svg>
+          <div aria-hidden="true"><span>ORIGEM</span><span>WORKER LOCAL</span><span>EVIDÊNCIA</span></div>
+        </div>
+      </div>
+      <div class="principle-points">
+        <div><h3>Em memória</h3><p>O CodeGuard recebe texto e o analisa em workers. O servidor não executa nem grava os arquivos submetidos.</p></div>
+        <div><h3>Evidência reduzida</h3><p>O relatório descreve o padrão detectado. A linha original pode ser consultada no editor da sessão.</p></div>
+        <div><h3>Revisão humana</h3><p>As regras são heurísticas. Resultados parciais ficam sinalizados e a ausência de achados não garante segurança.</p></div>
+      </div>
+    </section>
+
+    <section id="analisar" aria-labelledby="workspaceTitle" hidden>
+      <div class="section-heading intro">
+        <div>
+          <p class="eyebrow workspace-kicker">WORKSPACE</p>
+          <h2 id="workspaceTitle" tabindex="-1">Revisão de código</h2>
+          <p class="lede">Cole um trecho, arraste arquivos ou execute um dos exemplos.</p>
+        </div>
+        <span id="scanState" class="workspace-state" data-state="idle"><span aria-hidden="true"></span><span id="scanLabel">Pronto para analisar</span></span>
+      </div>
+
+      <form id="analysisForm" novalidate>
+        <div class="workspace">
+          <section class="panel editor" id="editorPanel" aria-labelledby="editorTitle">
+            <div class="panel-heading">
+              <div class="panel-title">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-16-4 20"/></svg>
+                <h2 id="editorTitle">Código-fonte</h2>
+              </div>
+              <button id="sampleButton" type="button" class="button text-button" aria-expanded="false" aria-controls="samples">Exemplos</button>
+            </div>
+            <div id="samples" class="sample-tray" hidden>
+              <button id="exampleReview" type="button" class="button secondary compact">Exemplo com achados</button>
+              <button id="exampleClean" type="button" class="button secondary compact">Exemplo corrigido</button>
+            </div>
+            <div id="fileTabs" class="editor-tabs" role="tablist" aria-label="Arquivos abertos"></div>
+            <div id="editorView" role="tabpanel">
+            <div class="editor-fields">
+              <label for="filename">Arquivo
+                <input id="filename" value="trecho.js" maxlength="120" autocomplete="off">
+              </label>
+              <label for="language">Linguagem
+                <select id="language">
+                  <option value="auto">Detectar pela extensão</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="python">Python</option>
+                  <option value="php">PHP</option>
+                </select>
+              </label>
+            </div>
+            <label class="sr-only" for="code">Código a ser analisado</label>
+            <div class="code-editor">
+              <div class="line-gutter" aria-hidden="true"><div id="lineNumbers">1</div></div>
+              <div class="code-stage" id="codeStage">
+                <div class="syntax-viewport" aria-hidden="true"><pre id="syntaxLines"></pre></div>
+                <textarea id="code" rows="12" maxlength="500000" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="codeStats editorShortcut" placeholder="Cole o código que deseja revisar…"></textarea>
+                <div class="scan-line" aria-hidden="true"></div>
+                <div class="drop-cue" aria-hidden="true">Solte os arquivos aqui</div>
+              </div>
+            </div>
+            </div>
+            <div class="editor-footer">
+              <div class="editor-meta"><span id="languageStatus" class="language-indicator">JavaScript</span><span id="codeStats" class="metadata">0 linhas · 0 B</span></div>
+              <div class="button-group">
+                <button id="stopButton" type="button" class="button secondary" hidden>Interromper</button>
+                <button id="analyzeButton" type="submit" class="button primary" aria-keyshortcuts="Control+Enter Meta+Enter">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M3 12h18"/></svg>
+                  <span id="analyzeLabel">Executar análise</span>
+                </button>
+                <span class="editor-shortcut" id="editorShortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+              </div>
+            </div>
+          </section>
+          <aside class="panel files" aria-labelledby="filesTitle">
+            <div class="panel-heading">
+              <div class="panel-title">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                <h2 id="filesTitle">Arquivos da sessão</h2>
+              </div>
+              <span id="fileCount" class="metadata"></span>
+            </div>
+            <div class="files-body">
+              <ul id="fileList" class="file-list" aria-label="Arquivos para análise"></ul>
+              <div class="file-actions">
+                <label class="button secondary upload-button" for="fileInput">
+                  <input class="sr-only" id="fileInput" type="file" accept=".js,.mjs,.cjs,.ts,.py,.php,.txt" multiple aria-describedby="fileHelp">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg>
+                  Carregar arquivos
+                </label>
+                <button id="newFile" type="button" class="button secondary">Novo trecho</button>
+              </div>
+              <p id="fileHelp" class="muted file-help">Até 8 arquivos de texto UTF-8, com 500 kB por arquivo.</p>
+            </div>
+            <div class="workspace-context">
+              <h3>Arquivo ativo</h3>
+              <p id="activeFileLabel"></p>
+              <p id="activeFileState" class="metadata">Aguardando análise</p>
+            </div>
+            <div class="privacy">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4m-4 4v2"/></svg>
+              <p>O serviço analisa o código em memória e só devolve os achados. Exporte o relatório para guardá-lo.</p>
+            </div>
+          </aside>
+        </div>
+        <p id="message" class="notice" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="resultados" class="results" aria-labelledby="reportTitle" hidden>
+      <div class="section-heading results-heading">
+        <div>
+          <p class="eyebrow workspace-kicker">RELATÓRIO DA SESSÃO</p>
+          <h2 id="reportTitle" tabindex="-1">Achados da análise</h2>
+          <p id="reportSubtitle" class="muted">Execute uma análise para consultar os achados e suas recomendações.</p>
+        </div>
+        <div id="reportActions" class="button-group" hidden>
+          <button id="jsonButton" type="button" class="button secondary">Exportar JSON</button>
+          <button id="printButton" type="button" class="button secondary">Imprimir vista</button>
+        </div>
+      </div>
+      <div id="reportFreshness" class="report-freshness" hidden>
+        <div><strong>Relatório de uma revisão anterior</strong><p>Os arquivos mudaram desde a última análise. Estes números descrevem a revisão analisada.</p></div>
+        <button id="reviewAgain" type="button" class="button primary">Reanalisar arquivos</button>
+      </div>
+      <div id="reportEmpty" class="panel empty-state">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5m4-3 2 2 5-5"/></svg>
+        <h3>Sem análise nesta sessão</h3>
+        <p>Cole código no editor ou carregue um arquivo para começar.</p>
+      </div>
+      <p id="exportStatus" class="sr-only" role="status"></p>
+      <div id="reportContent" hidden>
+        <div class="report-overview">
+          <div class="report-focus">
+            <dl class="report-totals">
+              <div><dt>Total sinalizado</dt><dd id="total">0</dd></div>
+              <div><dt>Arquivos analisados</dt><dd id="analyzedFiles">0</dd></div>
+              <div><dt>Tempo da sessão</dt><dd id="reportDuration">0 ms</dd></div>
+            </dl>
+          </div>
+          <div class="report-distributions">
+            <section class="distribution" aria-labelledby="severityTitle">
+              <h3 id="severityTitle">Severidade</h3>
+              <div class="severity-layout">
+                <div id="severityChart" class="severity-chart" aria-hidden="true"></div>
+                <dl class="severity-key">
+                  <div class="critical"><dt>Críticos</dt><dd id="critical">0</dd></div>
+                  <div class="high"><dt>Altos</dt><dd id="high">0</dd></div>
+                  <div class="medium"><dt>Médios</dt><dd id="medium">0</dd></div>
+                  <div class="low"><dt>Baixos</dt><dd id="low">0</dd></div>
+                </dl>
+              </div>
+            </section>
+            <section class="distribution category-distribution" aria-labelledby="categoryTitle">
+              <h3 id="categoryTitle">Categorias</h3>
+              <div id="categoryChart" class="category-chart"></div>
+            </section>
+          </div>
+        </div>
+        <p id="reportWarning" class="notice" data-tone="warning" hidden></p>
+        <div class="panel review-panel">
+          <div class="filter-bar">
+            <label for="findingSearch" class="search-label">Buscar achados
+              <input id="findingSearch" type="search" maxlength="160" placeholder="Título, regra ou arquivo">
+            </label>
+            <label for="severityFilter">Severidade
+              <select id="severityFilter">
+                <option value="">Todas</option>
+                <option value="critical">Crítica</option>
+                <option value="high">Alta</option>
+                <option value="medium">Média</option>
+                <option value="low">Baixa</option>
+              </select>
+            </label>
+            <label for="fileFilter">Arquivo
+              <select id="fileFilter"><option value="">Todos</option></select>
+            </label>
+            <label for="categoryFilter">Categoria
+              <select id="categoryFilter"><option value="">Todas</option></select>
+            </label>
+            <p id="pageSummary" class="metadata" role="status"></p>
+          </div>
+          <div id="findings" class="findings"></div>
+          <div id="pagination" class="pagination" aria-label="Paginação dos achados" hidden>
+            <button id="previous" type="button" class="button secondary compact">Anterior</button>
+            <span id="pageLabel" class="metadata"></span>
+            <button id="next" type="button" class="button secondary compact">Próxima</button>
+          </div>
+        </div>
+        <p class="review-note">Os achados são sinais heurísticos. Confirme o contexto antes de corrigir.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>CodeGuard 3.0</strong><p>Trilha 2 · Segurança Aplicada e Privacidade</p></div>
+    <span>Miguel Oliveira Moraes de Souza · Gabriel Assis da Silva · Pedro Henrique Belota Gadelha · Adrian Batista Pereira</span>
+    <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
