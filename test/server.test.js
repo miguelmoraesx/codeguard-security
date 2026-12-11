@@ -1,6 +1,7 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
+import { setTimeout as delay } from 'node:timers/promises';
 import { createCodeGuardServer } from '../src/server.js';
 
 let app;
@@ -165,4 +166,63 @@ test('aplica rate limiting com Retry-After', async () => {
 
 test('configuração não aceita bind público', () => {
   assert.throws(() => createCodeGuardServer({ host: '0.0.0.0' }), /loopback/);
+});
+
+test('rejeita destinos HTTP malformados sem interpretar outro host', async () => {
+  for (const path of ['//example.invalid/api/health', '/bad\\path']) {
+    const status = await new Promise((resolve, reject) => {
+      const req = request(baseUrl, { path }, res => {
+        res.resume();
+        res.on('end', () => resolve(res.statusCode));
+      });
+      req.on('error', reject).end();
+    });
+    assert.equal(status, 400);
+  }
+});
+
+test('desconexão durante o upload registra cancelamento e preserva disponibilidade', async () => {
+  const previous = await (await fetch(`${baseUrl}/api/metrics`)).json();
+  const req = request(`${baseUrl}/api/analyze`, {
+    method: 'POST', headers: { 'content-type': 'application/json', 'content-length': 1000 }
+  });
+  req.on('error', () => {});
+  try {
+    req.write('{"code":"');
+    let received = false;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const metrics = await (await fetch(`${baseUrl}/api/metrics`)).json();
+      if (metrics.requests - metrics.completed > 1) { received = true; break; }
+      await delay(10);
+    }
+    assert.ok(received, 'O servidor deve ter recebido o upload incompleto.');
+    req.destroy();
+    let cancelled = false;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const metrics = await (await fetch(`${baseUrl}/api/metrics`)).json();
+      if (metrics.cancelled > previous.cancelled) { cancelled = true; break; }
+      await delay(10);
+    }
+    assert.ok(cancelled);
+    assert.equal((await api('{"code":"const n = 1;"}')).status, 200);
+  } finally {
+    req.destroy();
+  }
+});
+
+test('pool encerrado retorna indisponibilidade com orientação para nova tentativa', async () => {
+  const local = createCodeGuardServer({ port: 0, workerCount: 1, logLevel: 'silent' });
+  try {
+    await new Promise(resolve => local.server.listen(0, '127.0.0.1', resolve));
+    await local.pool.close();
+    const url = `http://127.0.0.1:${local.server.address().port}`;
+    assert.equal((await fetch(`${url}/api/ready`)).status, 503);
+    const response = await fetch(`${url}/api/analyze`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"code":"x"}'
+    });
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('retry-after'), '1');
+  } finally {
+    await local.close();
+  }
 });

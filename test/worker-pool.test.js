@@ -56,3 +56,40 @@ test('o fechamento resolve tarefas pendentes sem deixar o cliente esperando', as
   await Promise.all([active, queued]);
   await assert.rejects(pool.analyze({ delay: 0 }), { status: 503 });
 });
+
+test('erro do analisador não impede a próxima análise no mesmo worker', async () => {
+  const pool = new AnalysisPool({ size: 1, queueLimit: 2, timeoutMs: 2000 });
+  try {
+    await waitUntilReady(pool);
+    await assert.rejects(pool.analyze(null), { status: 500 });
+    const report = await pool.analyze({ code: 'const n = 1;', filename: 'app.js' });
+    assert.equal(report.summary.total, 0);
+    assert.equal(pool.stats().ready, 1);
+  } finally {
+    await pool.close();
+  }
+});
+
+test('entrada não serializável rejeita a tarefa e o pool repõe o worker', async () => {
+  const pool = new AnalysisPool({ size: 1, queueLimit: 2, timeoutMs: 2000, workerUrl });
+  try {
+    await waitUntilReady(pool);
+    await assert.rejects(pool.analyze({ callback: () => {} }), { status: 503 });
+    await waitUntilReady(pool);
+    await pool.analyze({ delay: 0 });
+    assert.equal(pool.stats().busy, 0);
+  } finally {
+    await pool.close();
+  }
+});
+
+test('sinal já cancelado não ocupa a fila nem o worker', async () => {
+  const pool = new AnalysisPool({ size: 1, queueLimit: 2, timeoutMs: 2000, workerUrl });
+  try {
+    await assert.rejects(pool.analyze({ delay: 0 }, { signal: AbortSignal.abort() }), { status: 499 });
+    assert.equal(pool.stats().queued, 0);
+    assert.equal(pool.stats().busy, 0);
+  } finally {
+    await pool.close();
+  }
+});
